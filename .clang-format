@@ -1,0 +1,19 @@
+BasedOnStyle: Microsoft
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 110
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Allman
+PointerAlignment: Left
+ReferenceAlignment: Left
+NamespaceIndentation: None
+FixNamespaceComments: false
+ReflowComments: false
+AccessModifierOffset: -4
+MacroBlockBegin: '^BEGIN_MESSAGE_MAP$'
+MacroBlockEnd: '^END_MESSAGE_MAP$'
+StatementMacros: [DECLARE_MESSAGE_MAP, ON_WM_TIMER, ON_WM_CLOSE, ON_BN_CLICKED]

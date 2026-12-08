@@ -1,0 +1,8 @@
+#define IDD_MAIN 100
+#define IDC_INFO 101
+#define IDC_CLIENTS 102
+#define IDC_EVENTS 103
+#define IDC_REFRESH 104
+#define IDC_PUSH 105
+#define IDC_BIND 106
+#define IDC_START 107

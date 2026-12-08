@@ -1,0 +1,10 @@
+#define IDD_MAIN 100
+#define IDC_STATUS 101
+#define IDC_HOST 102
+#define IDC_SAVE 103
+#define IDC_NET 104
+#define IDC_INFO 105
+#define IDC_EVENTS 106
+#define IDC_LOCK 107
+#define IDC_UNLOCK 108
+#define IDC_QUIT 109

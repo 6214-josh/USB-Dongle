@@ -1,0 +1,40 @@
+USB Client / Server MFC C++ 移植測試紀錄
+日期：2026-12-08
+狀態：V2 編譯錯誤修正與排版；未完成 Windows/MFC 實機驗收，不可當作正式發布版。
+
+本版重新執行 GCC 14.2.0 Release 建置與 CTest，13 項斷言全部通過（1.03 秒），另以 Python hashlib/hmac 產生固定測試向量，C++ 驗證通過。
+8 個 .cpp/.h 檔案排版前後 lexical token 比對通過（先套用明確的巨集防護、標頭新增修正）。
+IsUserAnAdmin 標頭與連結要求依 Microsoft Learn 查核；Shell32.lib 已在原專案設定。
+實際 MSVC/MFC 編譯尚未執行，不能保證無其他 Windows 編譯錯誤。
+
+原始附件：USB_Client_Server(2).zip
+測試環境：Linux x86_64、GCC C++17、OpenSSL、TCP loopback。
+MFC 目標：Visual Studio 2022 v143 / Release x64 / Windows 10/11。
+
+PASS PBKDF2 good/bad password
+PASS JSON Unicode and roundtrip
+PASS HMAC target and key checks
+PASS reject tampered HMAC
+PASS initial password
+PASS TCP HELLO/WELCOME and offline queue delivery
+PASS live event delivery
+PASS targeted password send
+PASS client applies password
+PASS offline persistence
+PASS restart reload password and queue
+PASS reconnect drains queue
+PASS broadcast password
+PASS Python-to-C++ HMAC/PBKDF2 UTF-8 compatibility vector
+
+CTest: 1/1 executable passed (13 internal assertions), plus 1 Python interoperability vector.
+
+未驗收項目：
+1. VS2022 MSBuild / MFC SDK 編譯與連結。
+2. Windows Winsock 與 CNG 實際執行。
+3. Client、Server MFC GUI 啟動及操作。
+4. Windows USBSTOR 登錄值切換、USB 實體插拔及復原。
+5. Windows 跨電腦 LAN 與原 Python 程式實際網路互通。
+
+已選擇的變更：Server 預設 loopback；跨電腦可手動設定 LAN IP；使用外部 secret.txt，不再內建示範金鑰；新增 /dryrun 模式。
+保留限制：TCP 未加 TLS、HELLO 未認證、無防重放、事件沒有應用層 ACK。USBSTOR 不涵蓋所有 USB 裝置。
+原始程式不包含 RCS license 產生器，本次未增加。

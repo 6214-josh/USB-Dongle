@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup Label="ProjectConfigurations">
+  <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+ </ItemGroup>
+ <PropertyGroup Label="Globals"><VCProjectVersion>17.0</VCProjectVersion><Keyword>MFCProj</Keyword><ProjectGuid>{FB0BACDF-9414-40C5-B015-7C3DBF3E594D}</ProjectGuid><RootNamespace>USBServer</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+ <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet><UseOfMfc>Dynamic</UseOfMfc></PropertyGroup>
+ <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration"><UseDebugLibraries>true</UseDebugLibraries></PropertyGroup>
+ <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration"><UseDebugLibraries>false</UseDebugLibraries><WholeProgramOptimization>true</WholeProgramOptimization></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+ <PropertyGroup><OutDir>$(MSBuildProjectDirectory)\..\bin\$(Configuration)\</OutDir><IntDir>$(MSBuildProjectDirectory)\..\obj\$(Configuration)\Server\</IntDir><TargetName>USB_Server</TargetName></PropertyGroup>
+ <ItemDefinitionGroup>
+ <ClCompile><WarningLevel>Level3</WarningLevel><SDLCheck>true</SDLCheck><PrecompiledHeader>NotUsing</PrecompiledHeader><LanguageStandard>stdcpp17</LanguageStandard><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><PreprocessorDefinitions>_WIN32_WINNT=0x0A00;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions><ExceptionHandling>Sync</ExceptionHandling></ClCompile>
+ <Link><SubSystem>Windows</SubSystem><AdditionalDependencies>ws2_32.lib;bcrypt.lib;comctl32.lib;shell32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies><UACExecutionLevel>AsInvoker</UACExecutionLevel></Link>
+ </ItemDefinitionGroup>
+ <ItemGroup><ClCompile Include="Server.cpp"/><ClCompile Include="..\Common\Core.cpp"/></ItemGroup>
+ <ItemGroup><ClInclude Include="resource.h"/><ClInclude Include="..\Common\Core.h"/><ClInclude Include="..\Common\Ui.h"/></ItemGroup>
+ <ItemGroup><ResourceCompile Include="Server.rc"/></ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
